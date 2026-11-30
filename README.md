@@ -1,15 +1,15 @@
 # Astraea
 
-Astraea is a Qt/C++ desktop shell for the flight simulation ecosystem. It provides a clean host for local tools, charts, flight data, and third-party extensions.
+Astraea is a Qt/C++ desktop app for flight simulation. It hosts local tools, charts, flight data and third-party extensions as plugins in one window.
 
 ## Features
 
 - Qt Widgets and C++17
-- Windows, Linux, and macOS oriented project structure
-- Segoe UI interface styling
+- Project layout for Windows, Linux and macOS
+- Segoe UI styling
 - Qt/C++ plugin ABI in `src/plugins/plugininterface.h`
-- Automatic discovery of native plugins and external plugin entries
-- Plugin-driven sidebar navigation
+- Finds native plugins and external plugin entries on its own
+- The sidebar lists one page per plugin
 - Optional Qlementine integration
 - Windows packaging with Qt runtime deployment through `windeployqt`
 
@@ -26,7 +26,7 @@ cmake -S . -B build -DASTRAEA_FETCH_QLEMENTINE=ON
 cmake --build build --config Release
 ```
 
-When Qlementine is not available, set `ASTRAEA_FETCH_QLEMENTINE=OFF`. Astraea will use its built-in dark desktop theme.
+When Qlementine is not available, set `ASTRAEA_FETCH_QLEMENTINE=OFF` and Astraea uses its built-in dark theme.
 
 On Windows, enable Qt deployment to place the Qt runtime beside the executable:
 
@@ -40,7 +40,7 @@ cmake --build build --config Release
 
 ## Plugin directory
 
-Place plugins in the `plugins/` directory next to `astraea.exe`. Use the Settings page to rescan the directory. Installed plugins are shown in the sidebar.
+Put plugins in the `plugins/` directory next to `astraea.exe`. The Settings page can rescan the directory, and installed plugins show up in the sidebar.
 
 ## Plugin types
 
@@ -74,7 +74,7 @@ The host can also discover these files without a manifest:
 - `.exe`, `.com`, `.bat`, `.cmd`
 - `.html`, `.htm`, `.url`
 
-Only run plugins from trusted sources. External applications and scripts run with the current user permissions.
+External applications and scripts run with the current user's permissions, so only run plugins you trust.
 
 ## Runtime output
 
